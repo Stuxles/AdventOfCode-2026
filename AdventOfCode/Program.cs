@@ -4,7 +4,8 @@
     {
         public static void Main()
         {
-            Console.WriteLine($"Day1: {Day1.Day1.Run()}");
+            Console.WriteLine($"Day1 ascending: {Day1.Day1.Run("desc")}");
+            Console.WriteLine($"Day1 descending: {Day1.Day1.Run("asc")}");
             Console.WriteLine($"Day2: {Day2.Day2.Run()}");
         }
     }

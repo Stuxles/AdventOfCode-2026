@@ -2,7 +2,7 @@
 {
     public static class Day1
     {
-        public static string Run()
+        public static string Run(string order = "desc")
         {
             string text = File.ReadAllText(Path.Combine(nameof(Day1), "input.txt"));
             var splitString = text.Split(["\r\n", "\r", "\n"], StringSplitOptions.None);
@@ -22,9 +22,21 @@
                     }
                 }
             }
-            var reverseSortedDict = dict.OrderByDescending(key => key.Value).ToDictionary(key => key.Key, value => value.Value);
 
-            var first3 = reverseSortedDict.Take(3).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+            var sortedDict = new Dictionary<int, int>();
+
+            if (order is "asc")
+            {
+                sortedDict = dict.OrderBy(key => key.Value).ToDictionary(key => key.Key, value => value.Value);
+
+            }
+            else
+            {
+                sortedDict = dict.OrderByDescending(key => key.Value).ToDictionary(key => key.Key, value => value.Value);
+            }
+
+
+            var first3 = sortedDict.Take(3).ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
             int result = 1;
 
