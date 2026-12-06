@@ -12,12 +12,11 @@ namespace AdventOfCode.Day2
             var waypointsArray = waypoints.ToCharArray();
 
             string text = File.ReadAllText(Path.Combine(nameof(Day2), "input.txt"));
-            var charArray = text.ToCharArray();
 
             var pos = 0;
             int result = 0;
 
-            foreach (var letter in charArray)
+            foreach (var letter in text)
             {
                 for (int step = 1; step <= waypointsArray.Length; step++)
                 {
